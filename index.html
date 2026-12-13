@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networking &amp; Connections | Warm-Up</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            felt: {
+              dark: '#2a2d32',
+              base: '#34383e',
+              light: '#40454d',
+              border: '#4e545e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-[#32363c] text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-900 flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Subtle Grey Cloth / Felt Texture Overlay (Pure CSS pattern via inline SVG background) -->
+  <div class="fixed inset-0 pointer-events-none opacity-45 z-0"
+       style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 45%), radial-gradient(circle at 80% 80%, rgba(0,0,0,0.28) 0%, transparent 55%), repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 3px);">
+  </div>
+
+  <!-- Top Navigation / Header Bar -->
+  <header class="relative z-10 w-full border-b border-white/10 bg-[#292c31]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand / Topic Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20">
+          <i class="fa-solid fa-handshake-simple text-lg"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400 block">Pre-Listening Warm-Up</span>
+          <h1 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">Networking &amp; Connections</h1>
+        </div>
+      </div>
+
+      <!-- Center / Right Controls: Teacher Signature -->
+      <div class="flex items-center gap-3 sm:gap-5 ml-auto">
+        <!-- Discreet Signature -->
+        <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="text-xs font-medium text-slate-300 tracking-wide">Teacher Verónica Hermida</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Teacher Signature Pill -->
+  <div class="sm:hidden relative z-10 px-4 pt-3 flex justify-end">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-slate-300">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      Teacher Verónica Hermida
+    </span>
+  </div>
+
+  <!-- Main Interactive Stage -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col justify-center">
+
+    <!-- Step Progress Bar & View Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <!-- Question Stepper Pills -->
+      <div class="flex items-center gap-2 sm:gap-3" role="tablist" aria-label="Discussion Questions">
+        <button onclick="goToStep(0)" id="step-btn-0" class="step-pill group flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20">
+          <span class="w-6 h-6 rounded-lg bg-slate-950/15 flex items-center justify-center text-xs font-bold">1</span>
+          <span class="hidden md:inline">Events</span>
+        </button>
+        <div class="w-4 sm:w-8 h-[2px] bg-white/15 rounded-full"></div>
+        <button onclick="goToStep(1)" id="step-btn-1" class="step-pill group flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-[#3c4149] text-slate-300 hover:bg-[#464c55] border border-white/10">
+          <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-bold">2</span>
+          <span class="hidden md:inline">Work Impact</span>
+        </button>
+        <div class="w-4 sm:w-8 h-[2px] bg-white/15 rounded-full"></div>
+        <button onclick="goToStep(2)" id="step-btn-2" class="step-pill group flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-[#3c4149] text-slate-300 hover:bg-[#464c55] border border-white/10">
+          <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-bold">3</span>
+          <span class="hidden md:inline">Other Contexts</span>
+        </button>
+      </div>
+
+      <!-- View All / Focus Toggle -->
+      <button onclick="toggleOverviewMode()" id="overview-toggle-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#3c4149] hover:bg-[#464c55] border border-white/10 text-xs font-semibold text-slate-200 transition">
+        <i id="overview-icon" class="fa-solid fa-table-cells-large text-amber-400"></i>
+        <span id="overview-label">All 3 Questions</span>
+      </button>
+    </div>
+
+    <!-- SINGLE FOCUS CARD VIEW -->
+    <section id="focus-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch transition-all duration-300">
+
+      <!-- Left Column: Photorealistic Visual Trigger Panel (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="relative rounded-2xl overflow-hidden bg-[#26292e] border border-white/15 shadow-2xl aspect-[4/3] lg:aspect-auto lg:h-full min-h-[280px] group">
+          <!-- Main Photorealistic Image -->
+          <img id="visual-main-img"
+               src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85"
+               alt="Professionals talking at a networking event"
+               onerror="this.onerror=null; this.src='https://placehold.co/800x600/2a2d32/fbbf24?text=Networking+Scene';"
+               class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+
+          <!-- Subtle Gradient Vignette for Caption Legibility -->
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
+
+          <!-- Top Scene Badge -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <span id="visual-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-xs font-semibold text-amber-300">
+              <i class="fa-solid fa-camera text-[10px]"></i>
+              <span>Business Mixer</span>
+            </span>
+
+            <!-- Thumbnail Switcher Dots -->
+            <div id="visual-thumbs" class="flex items-center gap-1.5 bg-slate-950/65 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/10">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Bottom Visual Prompt & Scene Switcher -->
+          <div class="absolute bottom-4 left-4 right-4">
+            <p id="visual-caption" class="text-sm sm:text-base font-medium text-white leading-snug mb-3">
+              Industry mixers, conferences, and after-work meetups.
+            </p>
+            <div id="scene-pills" class="flex flex-wrap gap-1.5">
+              <!-- Scene selector chips populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Question & Speaking Prompts (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-[#3a3f47]/95 backdrop-blur-md border border-white/15 p-6 sm:p-8 shadow-2xl">
+        <div>
+          <!-- Question Counter Tag -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="question-tag" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-400">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              Question 1 of 3
+            </span>
+            <span class="text-xs text-slate-400 font-medium">Discuss with your partner / group</span>
+          </div>
+
+          <!-- Exact Prompt Question -->
+          <h2 id="question-text" class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight mb-6">
+            Do you ever attend networking events?
+          </h2>
+
+          <!-- Interactive Stance / Quick Poll Selector -->
+          <div class="mb-2">
+            <div class="flex items-center justify-between mb-2.5">
+              <span id="poll-prompt-label" class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Choose your answer:
+              </span>
+              <button onclick="resetCurrentSelection()" class="text-xs text-slate-400 hover:text-amber-300 transition">
+                Clear
+              </button>
+            </div>
+            <div id="interactive-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Options populated dynamically per question -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Footer inside Card -->
+        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
+          <button id="prev-btn" onclick="prevStep()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none text-sm font-semibold text-slate-200 transition">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            <span>Previous</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="next-btn" onclick="nextStep()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition transform active:scale-95">
+              <span id="next-btn-text">Next Question</span>
+              <i id="next-btn-icon" class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 3 QUESTIONS OVERVIEW GRID (Hidden by default) -->
+    <section id="overview-view" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Populated dynamically via JS -->
+    </section>
+
+  </main>
+
+  <!-- Ready for Listening Transition Modal -->
+  <div id="ready-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-lg w-full rounded-3xl bg-[#353a42] border border-white/15 p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/25">
+        <i class="fa-solid fa-headphones text-2xl"></i>
+      </div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 block mb-2">Warm-Up Complete</span>
+      <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-3">Ready for Listening!</h3>
+      <p class="text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
+        Good job! Think about your answers while you listen to the audio next.
+      </p>
+
+      <!-- Summary of Selected Responses -->
+      <div id="summary-box" class="text-left rounded-2xl bg-[#2a2e34] border border-white/10 p-4 mb-6 space-y-2.5 text-xs sm:text-sm">
+        <!-- Populated via JS -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="closeReadyModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-semibold text-white transition">
+          Back to Questions
+        </button>
+        <button onclick="resetAllAndRestart()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold transition shadow-lg shadow-amber-500/20">
+          Reset Activity
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Minimal Footer (No pedagogical notes) -->
+  <footer class="relative z-10 w-full py-3 px-4 border-t border-white/5 text-center">
+    <p class="text-xs text-slate-400/80 tracking-wide">Networking &amp; Connections</p>
+  </footer>
+
+  <script>
+    // Data for the 3 exact questions adapted to A2-B1 level
+    const questionsData = [
+      {
+        id: 1,
+        shortTitle: "Events",
+        question: "Do you ever attend networking events?",
+        pollLabel: "How often do you go?",
+        multiSelect: false,
+        options: [
+          { icon: "fa-calendar-check", label: "Yes, often", sub: "I go to meetings and work events" },
+          { icon: "fa-clock-rotate-left", label: "Sometimes", sub: "Only a few times a year" },
+          { icon: "fa-user-shield", label: "Rarely / Never", sub: "I prefer talking 1-to-1 or online" },
+          { icon: "fa-seedling", label: "Not yet, but I want to", sub: "I would like to try it soon" }
+        ],
+        scenes: [
+          {
+            badge: "Work Event",
+            caption: "People talking and meeting new contacts at an evening work event.",
+            img: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Conference",
+            caption: "Talking with other people during a break at a conference.",
+            img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Coffee Meetup",
+            caption: "A small, friendly group talking over coffee.",
+            img: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=85"
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Work Impact",
+        question: "How important is networking in your job?",
+        pollLabel: "How important is it for your work?",
+        multiSelect: false,
+        options: [
+          { icon: "fa-star", label: "Very important", sub: "It helps me find clients and projects" },
+          { icon: "fa-arrow-trend-up", label: "Quite helpful", sub: "It is good for sharing ideas and tips" },
+          { icon: "fa-scale-balanced", label: "A little important", sub: "Useful, but my work skills matter more" },
+          { icon: "fa-laptop-code", label: "Not very important", sub: "I usually work alone on my tasks" }
+        ],
+        scenes: [
+          {
+            badge: "Meeting Clients",
+            caption: "Building good relationships with clients and business partners.",
+            img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Teamwork",
+            caption: "Talking and working with colleagues from other teams.",
+            img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Business Lunch",
+            caption: "Talking about new ideas and projects during lunch.",
+            img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85"
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Other Contexts",
+        question: "In what other situations do you need to network with people?",
+        pollLabel: "Choose all situations that apply to you:",
+        multiSelect: true,
+        options: [
+          { icon: "fa-graduation-cap", label: "School & Courses", sub: "Classmates, teachers, and workshops" },
+          { icon: "fa-globe", label: "Social Media & LinkedIn", sub: "Online groups and professional sites" },
+          { icon: "fa-plane-departure", label: "Traveling & New Cities", sub: "Meeting local people and new friends" },
+          { icon: "fa-people-group", label: "Hobbies & Free Time", sub: "Sports clubs, volunteering, and parties" }
+        ],
+        scenes: [
+          {
+            badge: "Courses & Workshops",
+            caption: "Meeting new people while learning in a class or workshop.",
+            img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Social Events",
+            caption: "Making new friends at dinners, parties, and community events.",
+            img: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=85"
+          },
+          {
+            badge: "Online Networks",
+            caption: "Connecting with people around the world on the internet.",
+            img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+          }
+        ]
+      }
+    ];
+
+    // State Management
+    let currentStep = 0;
+    let currentSceneIndex = 0;
+    let overviewMode = false;
+    const userSelections = {
+      0: [],
+      1: [],
+      2: []
+    };
+
+    // Initialize UI on Load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStep();
+      renderOverviewCards();
+    });
+
+    function renderStep() {
+      const data = questionsData[currentStep];
+      const scene = data.scenes[currentSceneIndex] || data.scenes[0];
+
+      // Update Stepper Pills
+      questionsData.forEach((_, idx) => {
+        const btn = document.getElementById(`step-btn-${idx}`);
+        if (idx === currentStep) {
+          btn.className = "step-pill group flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20";
+          btn.querySelector("span:first-child").className = "w-6 h-6 rounded-lg bg-slate-950/15 flex items-center justify-center text-xs font-bold";
+        } else {
+          btn.className = "step-pill group flex items-center gap-2.5 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 bg-[#3c4149] text-slate-300 hover:bg-[#464c55] border border-white/10";
+          btn.querySelector("span:first-child").className = "w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center text-xs font-bold";
+        }
+      });
+
+      // Update Visual Panel
+      const mainImg = document.getElementById("visual-main-img");
+      mainImg.src = scene.img;
+      mainImg.alt = scene.badge;
+
+      document.getElementById("visual-badge").innerHTML = `<i class="fa-solid fa-camera text-[10px]"></i><span>${scene.badge}</span>`;
+      document.getElementById("visual-caption").textContent = scene.caption;
+
+      // Render Scene Dots & Pills
+      const thumbsContainer = document.getElementById("visual-thumbs");
+      const pillsContainer = document.getElementById("scene-pills");
+      thumbsContainer.innerHTML = "";
+      pillsContainer.innerHTML = "";
+
+      data.scenes.forEach((sc, idx) => {
+        // Dot
+        const dot = document.createElement("button");
+        dot.onclick = () => selectScene(idx);
+        dot.ariaLabel = `View scene ${idx + 1}`;
+        dot.className = idx === currentSceneIndex
+          ? "w-5 h-2 rounded-full bg-amber-400 transition-all"
+          : "w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all";
+        thumbsContainer.appendChild(dot);
+
+        // Pill
+        const pill = document.createElement("button");
+        pill.onclick = () => selectScene(idx);
+        pill.className = idx === currentSceneIndex
+          ? "px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-bold transition shadow"
+          : "px-2.5 py-1 rounded-lg bg-slate-950/65 hover:bg-slate-900/90 text-slate-200 border border-white/15 text-[11px] font-medium backdrop-blur-sm transition";
+        pill.textContent = sc.badge;
+        pillsContainer.appendChild(pill);
+      });
+
+      // Update Question Texts
+      document.getElementById("question-tag").innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        Question ${data.id} of ${questionsData.length}
+      `;
+      document.getElementById("question-text").textContent = data.question;
+      document.getElementById("poll-prompt-label").textContent = data.pollLabel;
+
+      // Render Interactive Options
+      const optionsContainer = document.getElementById("interactive-options");
+      optionsContainer.innerHTML = "";
+      const selectedList = userSelections[currentStep];
+
+      data.options.forEach((opt) => {
+        const isSelected = selectedList.includes(opt.label);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.onclick = () => toggleOption(opt.label);
+        card.className = isSelected
+          ? "text-left p-3.5 rounded-xl bg-amber-400/15 border-2 border-amber-400 transition-all duration-150 flex items-start gap-3 shadow-md"
+          : "text-left p-3.5 rounded-xl bg-[#2f333a] hover:bg-[#353a42] border border-white/10 transition-all duration-150 flex items-start gap-3";
+
+        card.innerHTML = `
+          <div class="w-8 h-8 rounded-lg ${isSelected ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-amber-400'} flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+            <i class="fa-solid ${opt.icon} text-sm"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm text-white truncate">${opt.label}</span>
+              ${isSelected ? '<i class="fa-solid fa-circle-check text-amber-400 text-sm shrink-0"></i>' : ''}
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5 leading-snug">${opt.sub}</p>
+          </div>
+        `;
+        optionsContainer.appendChild(card);
+      });
+
+      // Update Prev / Next Buttons
+      document.getElementById("prev-btn").disabled = currentStep === 0;
+      const nextBtn = document.getElementById("next-btn");
+      const nextBtnText = document.getElementById("next-btn-text");
+      const nextBtnIcon = document.getElementById("next-btn-icon");
+
+      if (currentStep === questionsData.length - 1) {
+        nextBtn.className = "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition transform active:scale-95";
+        nextBtnText.textContent = "Ready for Listening";
+        nextBtnIcon.className = "fa-solid fa-headphones text-xs";
+      } else {
+        nextBtn.className = "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition transform active:scale-95";
+        nextBtnText.textContent = "Next Question";
+        nextBtnIcon.className = "fa-solid fa-arrow-right text-xs";
+      }
+    }
+
+    function selectScene(index) {
+      currentSceneIndex = index;
+      renderStep();
+    }
+
+    function toggleOption(label) {
+      const isMulti = questionsData[currentStep].multiSelect;
+      const currentList = userSelections[currentStep];
+
+      if (isMulti) {
+        const idx = currentList.indexOf(label);
+        if (idx > -1) {
+          currentList.splice(idx, 1);
+        } else {
+          currentList.push(label);
+        }
+      } else {
+        if (currentList[0] === label) {
+          userSelections[currentStep] = [];
+        } else {
+          userSelections[currentStep] = [label];
+        }
+      }
+      renderStep();
+      renderOverviewCards();
+    }
+
+    function resetCurrentSelection() {
+      userSelections[currentStep] = [];
+      renderStep();
+      renderOverviewCards();
+    }
+
+    function goToStep(stepIndex) {
+      if (overviewMode) {
+        toggleOverviewMode();
+      }
+      currentStep = stepIndex;
+      currentSceneIndex = 0;
+      renderStep();
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        currentSceneIndex = 0;
+        renderStep();
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < questionsData.length - 1) {
+        currentStep++;
+        currentSceneIndex = 0;
+        renderStep();
+      } else {
+        openReadyModal();
+      }
+    }
+
+    // Overview Mode (All 3 Questions side by side)
+    function toggleOverviewMode() {
+      overviewMode = !overviewMode;
+      const focusView = document.getElementById("focus-view");
+      const overviewView = document.getElementById("overview-view");
+      const icon = document.getElementById("overview-icon");
+      const label = document.getElementById("overview-label");
+
+      if (overviewMode) {
+        focusView.classList.add("hidden");
+        overviewView.classList.remove("hidden");
+        overviewView.classList.add("grid");
+        icon.className = "fa-solid fa-expand text-amber-400";
+        label.textContent = "Focus View";
+        renderOverviewCards();
+      } else {
+        overviewView.classList.add("hidden");
+        overviewView.classList.remove("grid");
+        focusView.classList.remove("hidden");
+        icon.className = "fa-solid fa-table-cells-large text-amber-400";
+        label.textContent = "All 3 Questions";
+      }
+    }
+
+    function renderOverviewCards() {
+      const container = document.getElementById("overview-view");
+      container.innerHTML = "";
+
+      questionsData.forEach((q, idx) => {
+        const selected = userSelections[idx];
+        const card = document.createElement("div");
+        card.className = "rounded-2xl bg-[#3a3f47]/95 border border-white/15 overflow-hidden shadow-xl flex flex-col justify-between hover:border-amber-400/50 transition group";
+
+        card.innerHTML = `
+          <div>
+            <div class="relative h-44 overflow-hidden bg-[#26292e]">
+              <img src="${q.scenes[0].img}" alt="${q.shortTitle}"
+                   onerror="this.onerror=null; this.src='https://placehold.co/600x400/2a2d32/fbbf24?text=Question+${q.id}';"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#3a3f47] via-transparent to-slate-950/40"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow">
+                Question ${q.id}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-lg font-bold text-white leading-snug mb-3">${q.question}</h3>
+              ${selected.length > 0
+                ? `<div class="flex flex-wrap gap-1.5 mt-2">
+                    ${selected.map(s => `<span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-semibold">${s}</span>`).join("")}
+                   </div>`
+                : `<span class="text-xs text-slate-400">No answer selected yet</span>`
+              }
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="goToStep(${idx})" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-white text-xs font-bold transition">
+              Open Question
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Ready for Listening Modal
+    function openReadyModal() {
+      const modal = document.getElementById("ready-modal");
+      const summaryBox = document.getElementById("summary-box");
+
+      summaryBox.innerHTML = questionsData.map((q, idx) => {
+        const chosen = userSelections[idx];
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-2 last:pb-0 border-b last:border-b-0 border-white/5">
+            <span class="text-slate-400 font-medium">${q.id}. ${q.shortTitle}:</span>
+            <span class="font-semibold ${chosen.length ? 'text-amber-300' : 'text-slate-300'}">
+              ${chosen.length ? chosen.join(", ") : "Shared in class"}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeReadyModal() {
+      const modal = document.getElementById("ready-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function resetAllAndRestart() {
+      userSelections[0] = [];
+      userSelections[1] = [];
+      userSelections[2] = [];
+      currentStep = 0;
+      currentSceneIndex = 0;
+      closeReadyModal();
+      renderStep();
+      renderOverviewCards();
+    }
+  </script>
+</body>
+</html>
